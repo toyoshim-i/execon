@@ -2,6 +2,7 @@
 set -e
 
 APP_NAME="Execon"
+APP_VERSION="1.0"
 BUILD_DIR="build"
 APP_DIR="${BUILD_DIR}/${APP_NAME}.app"
 
@@ -36,9 +37,9 @@ cat > "${APP_DIR}/Contents/Info.plist" <<EOF
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>CFBundleShortVersionString</key>
-    <string>1.0</string>
+    <string>${APP_VERSION}</string>
     <key>CFBundleVersion</key>
-    <string>1</string>
+    <string>${APP_VERSION}</string>
     <key>LSMinimumSystemVersion</key>
     <string>11.0</string>
     <key>NSPrincipalClass</key>
@@ -51,6 +52,7 @@ echo "APPL????" > "${APP_DIR}/Contents/PkgInfo"
 
 # Force Launch Services to recognize it as an App Bundle instead of a UNIX executable
 touch "${APP_DIR}"
-xattr -cr "${APP_DIR}" || true
+# Recursively clear all extended attributes safely
+find "${APP_DIR}" -exec xattr -c {} + 2>/dev/null || true
 
 echo "App built successfully at ${APP_DIR}!"

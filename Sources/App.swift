@@ -153,8 +153,8 @@ struct ContentView: View {
         panel.treatsFilePackagesAsDirectories = true
         if let type = UTType(filenameExtension: "exe") {
             panel.allowedContentTypes = [type]
-        } else {
-            panel.allowedFileTypes = ["exe"]
+        } else if let exeType = UTType("com.microsoft.portable-executable") {
+            panel.allowedContentTypes = [exeType]
         }
         panel.allowsMultipleSelection = false
         
